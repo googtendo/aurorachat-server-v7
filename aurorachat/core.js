@@ -226,6 +226,7 @@ CoreClient.prototype.setPlatform = function(platform) {
  */
 CoreServer.prototype.send = function(msg) {
     msg.timestamp = parseInt(Date.now() / 1000)
+    console.log(msg)
 
     if(msg.room) {
         if(msg.room.startsWith('@')) {
