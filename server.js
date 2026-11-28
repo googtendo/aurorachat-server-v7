@@ -25,7 +25,6 @@ tcpserver(core, config.TCP_PORT)
 goofytcp(core, config.GOOFY_TCP_PORT)
 wsserver(core, config.WS_PORT)
 webstuff(core, config.WEB_PORT, config.MAX_EMBED_BACKLOG)
-voice(core, config.VOICE_PORT)
 core.loadPlugins(config.PLUGINS, config.PLUGIN_CONFIG)
 
 Core.userSaveInterval(config.USER_SAVE_INTERVAL)
