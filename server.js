@@ -15,7 +15,6 @@ const tcpserver = require('./aurorachat/tcp')
 const goofytcp = require('./aurorachat/goofytcp')
 const wsserver = require('./aurorachat/websocket')
 const webstuff = require('./aurorachat/webstuff')
-const voice = require('./aurorachat/voice')
 
 const core = new Core(
     config.SERVER_NAME, config.MAX_ROOM_HISTORY, config.SERVER_RULES, 
