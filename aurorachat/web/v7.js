@@ -128,7 +128,7 @@ window.addEventListener('load', e => {
         sendtimespan.classList.add('msg-time')
         contentdiv.classList.add('msg-content')
 
-        authordiv.innerText = `[${platform}] ${author}`
+        authordiv.innerText = platform ? `[${platform}] ${author}` : author
         contentdiv.innerText = msg
         contentdiv.innerHTML = urlify(contentdiv.innerHTML)
 
