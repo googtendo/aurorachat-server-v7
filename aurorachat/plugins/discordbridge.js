@@ -17,7 +17,7 @@ function init(core, config) {
     })
 
     function senddiscordmsg(author, content, platform) {
-        channel.send(`(${platform}) <**${author}**> ${content}`)
+        channel.send(`${platform ? `(${platform}) ` : ''}<**${author}**> ${content}`)
     }
 
     client.on(Events.MessageCreate, message => {

@@ -10,7 +10,6 @@ window.addEventListener('load', e => {
 
     const socket = new WebSocket(`ws://${location.hostname}:7071/`)
     socket.addEventListener('open', () => {
-        sendV7(['platform', 'web'])
     })
     socket.addEventListener('message', e => {
         const msgs = e.data.trim().split('\n')
@@ -30,6 +29,7 @@ window.addEventListener('load', e => {
                 case 'ok':
                     switch(mode) {
                         case 'login': {
+                            sendV7(['platform', 'web'])
                             joinRoom('general')
 
                             loginform.style.display = 'none'
@@ -128,7 +128,9 @@ window.addEventListener('load', e => {
         sendtimespan.classList.add('msg-time')
         contentdiv.classList.add('msg-content')
 
-        authordiv.innerText = platform ? `[${platform}] ${author}` : author
+        authordiv.innerHTML = platform
+        ? `<span class="platform-tag">[${platform}]</span> ${author}`
+        : author
         contentdiv.innerText = msg
         contentdiv.innerHTML = urlify(contentdiv.innerHTML)
 
