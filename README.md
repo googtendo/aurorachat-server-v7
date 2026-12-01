@@ -8,7 +8,7 @@ If you find any, please report them in the issues tab.
 Run the following commands in a terminal
 
 ```bash
-git clone https://github.com/Unitendo/aurorachat-server-v7
+git clone https://github.com/googtendo/aurorachat-server-v7
 # Clones the V7 Server Repo
 
 npm i
