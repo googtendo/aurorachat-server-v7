@@ -3,7 +3,7 @@ const v7 = require('./v7')
 const antivpn = require('./antivpn')
 
 /**
- * @param {import('./core')} core 
+ * @param {import('./core')} core
  * @param {Number} port
  */
 const TCPServer = function(core, port) {
@@ -20,16 +20,16 @@ const TCPServer = function(core, port) {
         console.log(`Connection from ${ip} (${rawip})`)
 
         const client = core.connect(ip, msg => {
-            socket.write(`msg|${v7.encodeV7(msg.author)}|${v7.encodeV7(msg.content)}|${msg.timestamp}|\n`)
+            socket.write(`msg|${v7.encodeV7(msg.author)}|${v7.encodeV7(msg.content)}|${msg.timestamp}|${v7.encodeV7(msg.platform || '')}|\n`)
         }, () => {
             socket.destroy()
         })
 
         antivpn(ip).then( isbad => {
             if(!isbad) return
-            client.disconnect()
-            socket.destroy()
-            core.banIP(ip)
+                client.disconnect()
+                socket.destroy()
+                core.banIP(ip)
         } )
 
         socket.on('close', err => {
@@ -43,18 +43,22 @@ const TCPServer = function(core, port) {
                 for(const msg of msgs) {
                     const [command, ...args] = msg.split('|').map(v => decodeURIComponent(v).trim())
                     switch(command) {
+                        case 'platform': {
+                            client.setPlatform(args[0])
+                        } break
+
                         case 'history': {
                             const [rawsize] = args
                             let size = 0
-                            if(rawsize) 
+                            if(rawsize)
                                 size = parseInt(rawsize)
-                            if(size == NaN) size = 0
-                            if(size < 0) size = 0
+                                if(size == NaN) size = 0
+                                    if(size < 0) size = 0
 
-                            let msgs = client.getRoomHistory().map(msg => `msg|${v7.encodeV7(msg.author)}|${v7.encodeV7(msg.content)}|${msg.timestamp}|\n`).join('')
-                            if(size) msgs = msgs.slice(-size)
+                                        let msgs = client.getRoomHistory().map(msg => `msg|${v7.encodeV7(msg.author)}|${v7.encodeV7(msg.content)}|${msg.timestamp}|${v7.encodeV7(msg.platform || '')}|\n`).join('')
+                                        if(size) msgs = msgs.slice(-size)
 
-                            socket.write(msgs)
+                                            socket.write(msgs)
                         } break
 
                         default: {

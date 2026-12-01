@@ -180,3 +180,8 @@ a:hover {
 .embedimg {
     height: 256px;
 }
+
+.platform-tag {
+    font-weight: normal;
+    font-style: italic;
+}
