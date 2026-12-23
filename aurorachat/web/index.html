@@ -6,10 +6,12 @@
         <title>AuroraChat Web</title>
         <script src="bg.js" type="module"></script>
         <script src="v7.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
         <canvas></canvas>
+
         <div id="welcome">
             <img src="logo.png"><br>
             Real Time Chatting for the 3DS, Wii, Wii U and Web
@@ -49,15 +51,26 @@
                 <img src="logo.png">
                 <div id="servername"></div>
             </div>
+
             <form id="roominput">
                 #
                 <input type="text" autocapitalize="off" autocomplete="off" autocorrect="off" name="room" id="room" value="general">
                 <button type="button" id="embedbtn">Upload Image</button>
                 <button type="button" id="motdbtn">View MOTD</button>
+                <button type="button" id="voicechat-mute" hidden disabled>Mute</button>
+                <button type="button" id="voicechat-join">Join Voice</button>
                 <button type="submit">Join</button>
             </form>
+
             <div id="messages"></div>
+
+            <section id="voicechat">
+                <div id="voicechat-participants"></div>
+                <div id="voicechat-audio"></div>
+            </section>
+
             <form id="msginput">
+                <button type="button" id="voicebtn">Record</button>
                 <input type="text" autocomplete="off" name="msg" id="msg">
                 <button type="submit">Send</button>
             </form>
