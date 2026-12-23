@@ -13,22 +13,18 @@ canvas {
 html, body {
     margin: 0;
     padding: 0;
-
     font-family: opensans, Arial, sans-serif;
     font-size: 24px;
-
     height: 100%;
 }
 
 button {
     font-family: opensans, Arial, sans-serif;
     font-size: 20px;
-
     border: none;
     border-radius: 0.5em;
     padding: 0.5em 1.5em;
     background: #ddd;
-
     cursor: pointer;
 }
 
@@ -39,13 +35,11 @@ button:hover {
 input {
     font-family: opensans, Arial, sans-serif;
     font-size: 16px;
-
     border: 2px solid #ddd;
     border-radius: 0.5em;
     padding: 0.5em 1em;
     margin: 0.25em;
     background: #fff;
-
     cursor: pointer;
 }
 
@@ -53,9 +47,7 @@ input {
     position: absolute;
     left: 50%;
     top: 50%;
-
     transform: translate(-50%, -50%);
-
     padding: 0.5em;
     text-align: center;
 }
@@ -68,9 +60,7 @@ input {
     position: absolute;
     left: 50%;
     top: 50%;
-
     transform: translate(-50%, -50%);
-
     padding: 0.5em;
     text-align: center;
     display: none;
@@ -181,7 +171,76 @@ a:hover {
     height: 256px;
 }
 
-.platform-tag {
-    font-weight: normal;
-    font-style: italic;
+.voice-message {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.5em;
+}
+
+.voice-message button {
+    font-size: 16px;
+}
+
+#voicebtn.recording {
+    background: #d44;
+    color: white;
+}
+
+/* Simple white voice panel */
+#voicechat {
+    display: none;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    box-shadow: none;
+    padding: 10px;
+    font-size: 14px;
+    flex: 0 0 auto;
+}
+
+#voicechat-participants {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em;
+    font-size: 14px;
+    min-height: 1.2em;
+    color: #222222;
+}
+
+.voicechat-participant {
+    background: transparent;
+    color: #222222;
+    border: none;
+    padding: 0;
+}
+
+#voicechat-audio {
+    display: none;
+}
+
+#roominput button {
+    flex: 0 0 auto;
+}
+
+#roominput #voicechat-mute[hidden] {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    #roominput {
+        flex-wrap: wrap;
+        padding: 0.25em;
+    }
+
+    #roominput #room {
+        min-width: 5em;
+    }
+
+    #roominput button {
+        font-size: 14px;
+        padding: 0.35em 0.65em;
+    }
 }
