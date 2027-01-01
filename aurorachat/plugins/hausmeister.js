@@ -1,5 +1,6 @@
 const fs = require('fs')
 const path = require('path')
+const ejs = require('ejs')
 /**
  * @param {import('../core')} core 
  * @param { {name: string, prefix: string} } config
@@ -178,6 +179,108 @@ aurorashart - aurorashart
     }
 
     log('Loaded')
+
+    if(core.express) {
+        /**
+         * @type {import('express').Express}
+         */
+        const app = core.express
+
+        app.get('/hausmeister', (req, res) => {
+            res.send(`<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hausmeister</title>
+    </head>
+    <body>
+        <h1>Welcome to Hausmeister!</h1>
+        <a href="/hausmeister/bulletin">Bulletin Board Viewer</a>
+    </body>
+</html>
+`)
+        })
+
+        app.get('/hausmeister/bulletin', (req, res) => {
+            if(!req.query.room) {
+                res.redirect('/hausmeister/bulletin?room=general')
+                return
+            }
+
+            let room = req.query.room.toString()
+            while(room.startsWith('#')) room = room.slice(1)
+
+            const TEMPLATE = `<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hausmeister - #<%= room %> Bulletin</title>
+        <style>
+            table, th, td {
+                border: 1px solid #000;
+            }
+
+            th, td {
+                padding: 0.25em;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Bulletin for #<%= room %></h1>
+        <fieldset>
+            <legend><b>Change room</b></legend>
+            <form>
+                Room name: #<input type="text" name="room" value="<%= room %>">
+                <button type="submit">Change</button>
+            </form>
+        </fieldset>
+        <fieldset>
+            <legend><b>Bulletin Board</b></legend>
+            <% if(bulletins) { %>
+                <table>
+                    <tr>
+                        <th><b>Username</b></th>
+                        <th><b>Post</b></th>
+                    </tr>
+                    <% for(const b of bulletins.reverse()) { %>
+                        <tr>
+                            <td><%= b.author %></td>
+                            <td><%= b.content %></td>
+                        </tr>
+                    <% } %>
+                </table>
+            <% } else { %>
+                Hey, there's nothing here!<br>
+                Why not post something here on AuC?
+            <% } %>
+        </fieldset>
+    </body>
+</html>
+`
+            const rendered = ejs.render(TEMPLATE, { room, bulletins: bulletins[room] })
+            res.send(rendered)
+        })
+
+        app.get('/hausmeister/api', (req, res) => {
+            res.send('HAUS OK\r\n')
+        })
+
+        app.get('/hausmeister/api/bulletin', (req, res) => {
+            const rooms = Object.keys(bulletins)
+            res.send(rooms)
+        })
+
+        app.get('/hausmeister/api/bulletin/:room', (req, res) => {
+            const room = bulletins[req.params.room]
+            if(!room)
+                return res.status(404).end()
+            res.send(room)
+        })
+
+        log('Express server found! Attached /hausmeister/ endpoints.')
+    }
 
     return onmessage
 }
