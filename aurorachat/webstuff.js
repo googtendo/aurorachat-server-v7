@@ -428,6 +428,7 @@ function embedserver(core, app, maxembedbacklog) {
  */
 const WebServer = function(core, port, maxembedbacklog) {
     const app = express()
+    core.express = app
 
     app.use(cookieParser())
     adminpanel(core, app)
