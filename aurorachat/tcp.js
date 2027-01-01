@@ -44,7 +44,8 @@ const TCPServer = function(core, port) {
                     const [command, ...args] = msg.split('|').map(v => decodeURIComponent(v).trim())
                     switch(command) {
                         case 'platform': {
-                            client.setPlatform(args[0])
+                            if(client.setPlatform(args[0]))
+                                socket.write(`ok|\n`)
                         } break
 
                         case 'history': {

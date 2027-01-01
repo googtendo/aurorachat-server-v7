@@ -215,11 +215,12 @@ CoreServer.prototype.connect = function(ip, onsend, onkick) {
 }
 
 CoreClient.prototype.setPlatform = function(platform) {
-    if(!platform) return
-        if(platform.length > 10) return
-            if(!/^[a-zA-Z0-9_-]+$/.test(platform)) return
+    if(!platform) return false
+        if(platform.length > 10) return false
+            if(!/^[a-zA-Z0-9_-]+$/.test(platform)) return false
 
-            this.platform = platform
+                this.platform = platform
+                return true
 }
 /**
  * @param {Message} msg 
