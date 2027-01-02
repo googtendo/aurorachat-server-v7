@@ -3,14 +3,14 @@ const v7 = require('./v7')
 const antivpn = require('./antivpn')
 
 /**
- * @param {import('./core')} core 
+ * @param {import('./core')} core
  * @param {Number} port
  */
 const WSServer = function(core, port) {
     const server = new ws.WebSocketServer({
         port
     }, () => console.log('WS server on port', port))
-    
+
     server.on('connection', (socket, req) => {
         const rawip = req.socket.remoteAddress
         const ip = core.computeIP(rawip)
@@ -22,7 +22,7 @@ const WSServer = function(core, port) {
         }
 
         console.log(`Connection from ${ip} (${rawip})`)
-        
+
         const client = core.connect(ip, msg => {
             socket.send(`msg|${v7.encodeV7(msg.author)}|${v7.encodeV7(msg.content)}|${msg.timestamp}|${v7.encodeV7(msg.platform || '')}|\n`)
         }, () => {
@@ -54,7 +54,7 @@ const WSServer = function(core, port) {
                         case 'history': {
                             const [rawsize] = args
                             let size = 0
-                            if(rawsize) 
+                            if(rawsize)
                                 size = parseInt(rawsize)
                             if(size == NaN) size = 0
                             if(size < 0) size = 0
@@ -63,6 +63,40 @@ const WSServer = function(core, port) {
                             if(size) msgs = msgs.slice(-size)
 
                             socket.send(msgs)
+                        } break
+
+                        case 'profile': {
+                            if(!client.user) {
+                                socket.send(`err|nologin|\n`)
+                                break
+                            }
+
+                            const [action, ...profileArgs] = args
+
+                            switch(action) {
+                                case 'setbio': {
+                                    const bio = profileArgs[0] || ''
+
+                                    if(Array.from(bio).length > 100) {
+                                        socket.send(`err|bio_too_long|\n`)
+                                        break
+                                    }
+
+                                    client.user.bio = bio
+                                    socket.send(`ok|\n`)
+                                } break
+
+                                case 'getbio': {
+                                    const user = core.getUserByLogin(profileArgs[0])
+
+                                    if(!user) {
+                                        socket.send(`err|user_not_found|\n`)
+                                        break
+                                    }
+
+                                    socket.send(`profile|${encodeURIComponent(user.login)}|${encodeURIComponent(user.bio || '')}|\n`)
+                                } break
+                            }
                         } break
 
                         default: {

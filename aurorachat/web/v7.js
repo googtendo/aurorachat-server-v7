@@ -66,6 +66,11 @@ window.addEventListener('load', e => {
                     const [ motd ] = args
                     alert(`Message of the day:\n\n${motd}`)
                 } break
+
+                case 'profile': {
+                    const [username, bio] = args
+                    alert(`${username}'s bio\n${bio || 'not set'}`)
+                } break
             }
         }
     })
@@ -125,6 +130,10 @@ window.addEventListener('load', e => {
 
         msgdiv.classList.add('msg')
         authordiv.classList.add('msg-author')
+        authordiv.style.cursor = 'pointer'
+        authordiv.addEventListener('click', () => {
+            sendV7(['profile', 'getbio', author])
+        })
         sendtimespan.classList.add('msg-time')
         contentdiv.classList.add('msg-content')
 
@@ -185,6 +194,16 @@ window.addEventListener('load', e => {
     const servernamediv = document.getElementById('servername')
     const motdbtn = document.getElementById('motdbtn')
     const embedbtn = document.getElementById('embedbtn')
+    const biobtn = document.getElementById('biobtn')
+    biobtn.addEventListener('click', () => {
+    const bio = prompt('Enter your bio')
+    if(bio === null) return
+    if(Array.from(bio).length > 100) {
+        alert('Bio exceeds 100 characters')
+        return
+    }
+    sendV7(['profile', 'setbio', bio])
+})
 
     document.getElementById('welcome-login').addEventListener('click', e => {
         welcomediv.style.display = 'none'

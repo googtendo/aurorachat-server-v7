@@ -30,8 +30,9 @@ function generateRandomUID() {
  * @param {String} banreason
  * @param {String | undefined} createIP
  * @param {String | undefined} loginIP
+ * @param {String} bio
  */
-const User = function(uid, login, passwd, flags, banreason, createIP, loginIP) {
+const User = function(uid, login, passwd, flags, banreason, createIP, loginIP, bio = '') {
     this.uid = uid
     this.login = login
     this.passwd = passwd
@@ -39,6 +40,7 @@ const User = function(uid, login, passwd, flags, banreason, createIP, loginIP) {
     this.banreason = banreason
     this.createIP = createIP
     this.loginIP = loginIP
+    this.bio = bio
 }
 
 User.USER_FLAGS = {
@@ -179,7 +181,7 @@ function tryLoadUsers() {
         const data = zlib.gunzipSync(compressed).toString('utf-8')
         const json = JSON.parse(data)
         for(const u of json.users) {
-            users[u.uid] = new User(u.uid, u.login, u.passwd, u.flags, u.banreason, u.createIP, u.loginIP)
+            users[u.uid] = new User(u.uid, u.login, u.passwd, u.flags, u.banreason, u.createIP, u.loginIP, u.bio || '')
         }
         for(const i of json.ipbans) {
             banIP(i)

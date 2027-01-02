@@ -23,6 +23,8 @@ arg: Optional arguments, each argument is terminated with a | (including the las
 - history|optionalsize| - Gets message history for current room. Optionally a size parameter can be given, sending the last n bytes.
 - msg|msg| - Sends message to current room
 - platform|platform| - Optionally selects a platform to display
+- profile|setbio|bio| - Sets the users bio
+- profile|getbio|username| - Gets a users bio
 
 ## Server responses ##
 
@@ -44,6 +46,8 @@ arg: Optional arguments, each argument is terminated with a | (including the las
 - register_disabled - User registration disabled on server
 - bad_login - User login failed (a bad username or password)
 - banned|ban_reason - User was banned, a reason is also specified
+- nologin - User isn't logged in
+- bio_too_long - Bio is over 100 characters
 
 ## Direct Messages ##
 
