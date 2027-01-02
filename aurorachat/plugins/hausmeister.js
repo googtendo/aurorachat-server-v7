@@ -267,6 +267,11 @@ aurorashart - aurorashart
             res.send('HAUS OK\r\n')
         })
 
+        app.get('/hausmeister/api/serverinfo', (req, res) => {
+            const info = { servername: core.servername, onlinecount: core.clients.length }
+            res.send(info)
+        })
+
         app.get('/hausmeister/api/bulletin', (req, res) => {
             const rooms = Object.keys(bulletins)
             res.send(rooms)
