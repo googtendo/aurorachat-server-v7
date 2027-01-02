@@ -3,14 +3,14 @@ const v7 = require('./v7')
 const antivpn = require('./antivpn')
 
 /**
- * @param {import('./core')} core 
+ * @param {import('./core')} core
  * @param {Number} port
  */
 const WSServer = function(core, port) {
     const server = new ws.WebSocketServer({
         port
     }, () => console.log('WS server on port', port))
-    
+
     server.on('connection', (socket, req) => {
         const rawip = req.socket.remoteAddress
         const ip = core.computeIP(rawip)
@@ -22,7 +22,7 @@ const WSServer = function(core, port) {
         }
 
         console.log(`Connection from ${ip} (${rawip})`)
-        
+
         const client = core.connect(ip, msg => {
             socket.send(`msg|${v7.encodeV7(msg.author)}|${v7.encodeV7(msg.content)}|${msg.timestamp}|${v7.encodeV7(msg.platform || '')}|\n`)
         }, () => {
@@ -54,7 +54,7 @@ const WSServer = function(core, port) {
                         case 'history': {
                             const [rawsize] = args
                             let size = 0
-                            if(rawsize) 
+                            if(rawsize)
                                 size = parseInt(rawsize)
                             if(size == NaN) size = 0
                             if(size < 0) size = 0
@@ -74,7 +74,7 @@ const WSServer = function(core, port) {
                             const [action, ...profileArgs] = args
 
                             switch(action) {
-                                case 'bio': {
+                                case 'setbio': {
                                     const bio = profileArgs[0] || ''
 
                                     if(Array.from(bio).length > 100) {
@@ -86,8 +86,8 @@ const WSServer = function(core, port) {
                                     socket.send(`ok|\n`)
                                 } break
 
-                                default: {
-                                    const user = core.getUserByLogin(action)
+                                case 'getbio': {
+                                    const user = core.getUserByLogin(profileArgs[0])
 
                                     if(!user) {
                                         socket.send(`err|user_not_found|\n`)

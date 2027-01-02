@@ -69,7 +69,7 @@ const TCPServer = function(core, port) {
                             }
                             const [action, ...profileArgs] = args
                             switch (action) {
-                                case 'bio': {
+                                case 'setbio': {
                                     const bio = profileArgs[0] || ''
                                     if(Array.from(bio).length > 100) {
                                         socket.write(`err|bio_too_long|\n`)
@@ -78,8 +78,8 @@ const TCPServer = function(core, port) {
                                     client.user.bio = bio
                                     socket.write(`ok|\n`)
                                 } break
-                                default: {
-                                    const user = core.getUserByLogin(action)
+                                case 'getbio': {
+                                    const user = core.getUserByLogin(profileArgs[0])
 
                                     if(!user) {
                                         socket.write(`err|user_not_found|\n`)
@@ -88,9 +88,8 @@ const TCPServer = function(core, port) {
 
                                     socket.write(`profile|${encodeURIComponent(user.login)}|${encodeURIComponent(user.bio || '')}|\n`)
                                 } break
-
-                            } break
-                        }
+                            }
+                        } break
 
                         default: {
                             const response = v7(client, command, args)

@@ -12,6 +12,7 @@
             <b>User ID</b> - <%= user.uid %><br>
             <b>Login</b> - <%= user.login %><br>
             <b>Password hash</b> - <%= user.passwd %><br>
+            <b>Bio</b> - <% if(user.bio) { %> <%= user.bio %> <% } else { %> <i>[none]</i> <% } %><br>
             <b>Flags</b> - <% if(user.flags.length) { %> <%= user.flags.join(', ') %> <% } else { %> <i>[none]</i> <% } %> <br>
             <b>Ban reason</b> - <% if(user.banreason) { %> <%= user.banreason %> <% } else { %> <i>[none]</i> <% } %><br>
             <b>Creation IP</b> - <a href="/adminpanel/ip?ip=<%= user.createIP %>"><%= user.createIP %></a><br>
